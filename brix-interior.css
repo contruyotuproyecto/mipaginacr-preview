@@ -250,3 +250,22 @@ html:has(.brix-interior){color-scheme:light;background:#f8fafc}
  .brix-interior .blog-index-cta{padding:32px 16px}
  .brix-interior .blog-index-cta h2{font-size:1.65rem}
 }
+
+/* Project previews use the same device composition as the home page. */
+.brix-interior .directory-device{position:relative;display:flex;align-items:center;aspect-ratio:1.42;padding:52px 9% 48px 6%;background:#ece8e5}
+.brix-interior #mystical-moon .directory-device{background:#e2e9e5}
+.brix-interior .directory-browser{position:relative;width:100%;border:6px solid #222832;border-bottom-width:10px;border-radius:12px;background:#fff;box-shadow:0 20px 28px -18px #0b16284d}
+.brix-interior .directory-browser::after{content:'';position:absolute;top:calc(100% + 9px);left:-5%;width:110%;height:8px;background:#adb4be;border-radius:1px 1px 10px 10px}
+.brix-interior .directory-toolbar{display:flex;align-items:center;gap:4px;padding:5px 8px;color:#475467;background:#f2f4f7;border-bottom:1px solid #d0d5dd}
+.brix-interior .directory-toolbar i{width:4px;height:4px;border-radius:50%;background:#98a2b3}
+.brix-interior .directory-toolbar span{flex:1;text-align:center;font:8px Arial,sans-serif;padding-right:18px}
+.brix-interior .project-entry-visual .directory-browser img{width:100%;height:auto;aspect-ratio:1.5822;object-fit:cover;object-position:top;clip-path:none}
+.brix-interior .directory-phone{position:absolute;right:4%;bottom:8%;width:24%;border:5px solid #222832;border-radius:19px;overflow:hidden;background:#fff;box-shadow:0 14px 22px -14px #0b16288a}
+.brix-interior .directory-phone::after{content:'';position:absolute;inset:0 auto auto 35%;width:30%;height:5px;border-radius:0 0 6px 6px;background:#222832}
+.brix-interior .project-entry-visual .directory-phone img{width:100%;height:auto;clip-path:none}
+@media(max-width:700px){.brix-interior .directory-device{padding-block:32px 38px}.brix-interior .directory-browser{border-width:4px;border-bottom-width:7px;border-radius:8px}.brix-interior .directory-phone{border-width:3px;border-radius:12px}}
+.brix-interior .directory-device--single .directory-browser img{object-fit:contain;background:#fff}
+.grid-site.brix-interior .project-entry-visual:has(.directory-device){aspect-ratio:auto;padding:0}
+.grid-site.brix-interior .project-entry-visual .directory-browser img{height:auto;aspect-ratio:1.5822;object-fit:cover}
+.grid-site.brix-interior .project-entry-visual .directory-device--single .directory-browser img{object-fit:contain}
+.grid-site.brix-interior .project-entry-visual .directory-phone img{height:auto}
