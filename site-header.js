@@ -15,7 +15,7 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? (toggle.dataset.menuClose || 'Cerrar menú') : (toggle.dataset.menuOpen || 'Abrir menú'));
     nav.classList.toggle('is-open', open);
-    if (open) nav.querySelector('a')?.focus();
+    if (open) (nav.querySelector('.mp-header__mobile-link') || nav.querySelector('a'))?.focus();
   });
   nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') close(true); });
