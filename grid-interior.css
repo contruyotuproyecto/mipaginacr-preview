@@ -1,43 +1,52 @@
-/* Shared Cuadrícula palette across existing service, gallery and editorial layouts. */
-.grid-site.brix-interior {
-  --ink: #041123;
-  --muted: #344f6d;
-  --line: #cbdced;
-  --surface: #edf4fb;
+/* Apply the shared visual system to the existing interior templates. */
+.grid-site.brix-interior main {
   color: var(--ink);
-  background: #f8fafc;
+  background: var(--surface);
+  font-family: inherit;
 }
-.grid-site.brix-interior main { color: var(--ink); background: #f8fafc; }
 .grid-site.brix-projects main {
-  --projects-bg: #f8fafc;
+  --projects-bg: var(--surface);
   --projects-ink: var(--ink);
   --projects-muted: var(--muted);
   border-radius: 0;
 }
 .grid-site.brix-interior main :is(h1, h2, h3) {
-  font-family: Manrope, sans-serif;
+  color: var(--ink);
+  font-family: "Manrope Home", sans-serif;
   font-weight: 750;
   line-height: 1.12;
-  letter-spacing: -.035em;
+  letter-spacing: -.045em;
   text-transform: none;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.grid-site.brix-interior main h1 { font-size: clamp(2.35rem, 5.8vw, 5rem); max-width: none; }
-.grid-site.brix-interior main h2 { font-size: clamp(1.75rem, 3.8vw, 3.75rem); }
+.grid-site.brix-interior main h1 { font-size: clamp(2.5rem, 5.1vw, 4.65rem); max-width: none; }
+.grid-site.brix-interior main h2 { font-size: clamp(2rem, 3.3vw, 3rem); }
 .grid-site.brix-interior main h3 { font-size: clamp(1.15rem, 2.1vw, 1.95rem); }
-.grid-site.brix-interior main :is(p, li, .eyebrow) {
+.grid-site.brix-interior main :is(p, li, .eyebrow, .detail-no) {
   color: var(--muted);
-  font-family: Manrope, sans-serif;
+  font-family: inherit;
 }
-.grid-site.brix-interior main .eyebrow { font-weight: 700; }
+.grid-site.brix-interior main :is(.eyebrow, .detail-no) { color: var(--blue); font-weight: 700; }
+.grid-site.brix-interior main :is(.text-link, .blog-breadcrumb a, .blog-toc a, .blog-article-body a) {
+  color: var(--blue);
+  font-family: inherit;
+}
+.grid-site.brix-interior main .button-outline { border: 1px solid var(--blue); color: var(--blue); }
+.grid-site.brix-interior main .button-outline:hover { background: var(--mineral); }
+.grid-site.brix-interior .gallery-filters button { border-color: var(--line); color: var(--ink); }
+.grid-site.brix-interior .gallery-filters button:is([aria-pressed="true"], :hover) {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
 .grid-site.brix-interior :is(.page-lead, .blog-index-intro) {
-  width: min(calc(100% - 72px), 1350px);
+  width: min(calc(100% - 80px), 1280px);
   max-width: none;
-  margin: 14px auto clamp(36px, 6vw, 80px);
-  padding: clamp(24px, 5vw, 72px);
-  border-radius: 17px;
-  background: #e3effd;
+  margin: 24px auto clamp(36px, 6vw, 72px);
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: var(--radius);
+  background: var(--mineral);
   text-align: start;
 }
 .grid-site.brix-interior :is(.page-lead, .blog-index-intro) h1 {
@@ -49,7 +58,7 @@
   min-height: 0;
   margin: 0;
   color: var(--muted);
-  font-family: Manrope, sans-serif;
+  font-family: inherit;
 }
 .grid-site.brix-interior .page-lead .actions { margin-top: 20px; }
 .grid-site.brix-interior :is(.section-heading, .blog-section-heading) h2 { max-width: none; }
@@ -64,7 +73,7 @@
 .grid-site.brix-interior .project-entry-visual {
   height: auto;
   aspect-ratio: 1.62;
-  background: #e0ebf7;
+  background: var(--mineral);
   border-radius: 12px;
   padding: 12px;
 }
@@ -77,7 +86,7 @@
 .grid-site.brix-interior .service-detail-list article { padding-block: clamp(32px, 6vw, 80px); }
 .grid-site.brix-interior .service-detail-list h2 { max-width: 22ch; }
 .grid-site.brix-interior :is(.closing, .blog-index-cta, .blog-contact-panel) {
-  background: #deeefe;
+  background: var(--mineral);
   color: var(--ink);
 }
 .grid-site.brix-interior :is(.closing, .blog-index-cta, .blog-contact-panel) :is(h2,p) {
@@ -85,7 +94,7 @@
 }
 .grid-site.brix-interior .closing { padding-block: clamp(42px, 7vw, 90px); }
 .grid-site.brix-interior .blog-main {
-  width: min(calc(100% - 72px), 1350px);
+  width: min(calc(100% - 80px), 1280px);
   max-width: none;
   padding-block: clamp(24px, 4vw, 55px) clamp(50px, 8vw, 106px);
 }
@@ -130,6 +139,25 @@
 }
 .grid-site.brix-interior .blog-article-body h2 { font-size: clamp(1.6rem, 3vw, 2.45rem); }
 .grid-site.brix-interior .blog-article-body h3 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); }
+.grid-site.brix-interior .project-guide-content {
+  width: min(calc(100% - 36px), 48rem);
+  margin-inline: auto;
+  padding-block: 0 clamp(40px, 6vw, 72px);
+  line-height: 1.7;
+}
+.project-guide-content section + section {
+  margin-top: clamp(28px, 5vw, 52px);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.project-guide-content :is(h2, figure, p, ol, dl) { margin-block: 0 16px; }
+.project-guide-content p:last-child { margin-bottom: 0; }
+.project-guide-options { display: grid; gap: 16px; }
+.project-guide-options dt { margin-bottom: 3px; font-weight: 750; }
+.project-guide-options dd { margin: 0; color: var(--muted); }
+.project-guide-content figure img { display: block; height: auto; border-radius: 12px; }
+.project-guide-content figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+.project-guide-content li + li { margin-top: 8px; }
 .grid-site.brix-interior .blog-card :is(h2, h3) {
   max-width: none;
   font-size: clamp(1.15rem, 2.2vw, 1.9rem);
@@ -139,7 +167,7 @@
   justify-content: flex-start;
   min-height: 0;
   padding: 0 0 clamp(18px, 3vw, 30px);
-  background: #e3effd;
+  background: var(--mineral);
 }
 .grid-site.brix-interior .blog-featured-grid .blog-card:first-child::after { display: none; }
 .grid-site.brix-interior .blog-featured-grid .blog-card:first-child .blog-card-image {
@@ -153,22 +181,14 @@
 }
 .grid-site.brix-interior .blog-featured-grid .blog-card:first-child h2 { color: var(--ink); }
 .grid-site.brix-interior .blog-featured-grid .blog-card:first-child :is(p, .blog-card-date) { color: var(--muted); }
-.grid-site.brix-interior .blog-featured-grid .blog-card:first-child :is(.blog-card-category, .blog-card-action) { color: #24568f; }
+.grid-site.brix-interior .blog-featured-grid .blog-card:first-child :is(.blog-card-category, .blog-card-action) { color: var(--blue); }
 .grid-site.brix-interior .blog-featured-grid .blog-card:first-child:hover h2 { text-decoration: underline; text-underline-offset: .15em; }
 .grid-site.brix-interior .blog-card:not(:first-child):hover :is(h2, h3),
-.grid-site.brix-interior .blog-archive .blog-card:hover h3 { color: #24568f; }
+.grid-site.brix-interior .blog-archive .blog-card:hover h3 { color: var(--blue); }
 .grid-site.brix-interior .blog-topic-buttons button:hover,
-.grid-site.brix-interior .blog-topic-buttons button[aria-pressed="true"] { color: #24568f; border-bottom-color: #24568f; }
-.grid-site.brix-interior .mp-footer {
-  background: #041123;
-  color: #f8fafc;
-}
-.grid-site.brix-interior .mp-footer__inner { padding-block: clamp(46px, 6vw, 84px) 34px; }
-.grid-site.brix-interior .mp-footer :is(a,p) { color: #e8f3ff; }
-.grid-site.brix-interior .mp-footer__about p { font-size: 1.2rem; }
-
+.grid-site.brix-interior .blog-topic-buttons button[aria-pressed="true"] { color: var(--blue); border-bottom-color: var(--blue); }
 @media (max-width: 760px) {
-  .grid-site.brix-interior :is(.page-lead, .blog-main) { width: calc(100% - 30px); }
+  .grid-site.brix-interior :is(.page-lead, .blog-main) { width: calc(100% - 36px); }
   .grid-site.brix-interior .blog-index-intro { width: 100%; }
   .grid-site.brix-interior .project-directory-grid { display: grid; grid-template-columns: 1fr; }
   .grid-site.brix-interior .blog-featured-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }

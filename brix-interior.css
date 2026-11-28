@@ -107,15 +107,15 @@ html:has(.brix-interior){color-scheme:light;background:#f8fafc}
 .brix-interior .blog-contact-panel{background:#18181b;color:#f8fafc;border-radius:10px}
 .brix-interior .blog-contact-panel :is(h2,p){color:#f8fafc}
 /* Shared footer: Brix's reversed balance, all MiPaginaCR links retained. */
-.brix-interior .mp-footer{background:#18181b;color:#f8fafc;border:0}
-.brix-interior .mp-footer__inner{width:calc(100% - 120px);max-width:1320px;grid-template-columns:1.3fr 1fr;gap:90px;padding:150px 0 80px}
-.brix-interior .mp-footer__about{grid-column:2;grid-row:1}
-.brix-interior .mp-footer__about p{color:#e2e8f0;font-size:clamp(2rem,3vw,3rem);line-height:1.2}
-.brix-interior .mp-footer__nav{grid-column:1;grid-row:1;grid-template-columns:1fr 1fr;gap:15px 30px;align-self:start}
-.brix-interior .mp-footer__nav a{font-size:18px}
-.brix-interior .mp-footer__contact{grid-column:1/-1;display:flex;gap:20px 45px;align-items:center;border-top:1px solid #4f5052;padding-top:35px}
-.brix-interior .mp-footer__contact p{margin:0}
-.brix-interior .mp-footer__contact a{margin:0;color:#f8fafc}
+.brix-interior:not(.premium-site) .mp-footer{background:#18181b;color:#f8fafc;border:0}
+.brix-interior:not(.premium-site) .mp-footer__inner{width:calc(100% - 120px);max-width:1320px;grid-template-columns:1.3fr 1fr;gap:90px;padding:150px 0 80px}
+.brix-interior:not(.premium-site) .mp-footer__about{grid-column:2;grid-row:1}
+.brix-interior:not(.premium-site) .mp-footer__about p{color:#e2e8f0;font-size:clamp(2rem,3vw,3rem);line-height:1.2}
+.brix-interior:not(.premium-site) .mp-footer__nav{grid-column:1;grid-row:1;grid-template-columns:1fr 1fr;gap:15px 30px;align-self:start}
+.brix-interior:not(.premium-site) .mp-footer__nav a{font-size:18px}
+.brix-interior:not(.premium-site) .mp-footer__contact{grid-column:1/-1;display:flex;gap:20px 45px;align-items:center;border-top:1px solid #4f5052;padding-top:35px}
+.brix-interior:not(.premium-site) .mp-footer__contact p{margin:0}
+.brix-interior:not(.premium-site) .mp-footer__contact a{margin:0;color:#f8fafc}
 @media(max-width:927px){
  .brix-interior .shell,.brix-interior .blog-main{width:calc(100% - 50px)}
  .brix-interior .page-lead{padding-block:95px 105px}
@@ -123,7 +123,7 @@ html:has(.brix-interior){color-scheme:light;background:#f8fafc}
  .brix-interior .project-entry:nth-child(even){transform:translateY(110px)}
  .brix-interior .service-detail-list article{padding-block:90px}
  .brix-interior .closing{padding:140px 25px}
- .brix-interior .mp-footer__inner{width:calc(100% - 50px)}
+ .brix-interior:not(.premium-site) .mp-footer__inner{width:calc(100% - 50px)}
 }
 @media(max-width:700px){
  .brix-interior main h1{font-size:clamp(2.65rem,10vw,4.5rem)}
@@ -148,11 +148,11 @@ html:has(.brix-interior){color-scheme:light;background:#f8fafc}
  .brix-interior .blog-index-intro h1{font-size:clamp(2.3rem,11.5vw,3.8rem)}
  .brix-interior .blog-featured-grid,.brix-interior .blog-archive .blog-card-grid{display:block}
  .brix-interior .blog-card{margin-bottom:55px}
- .brix-interior .mp-footer__inner{display:flex;flex-direction:column;gap:45px;padding:110px 0 50px}
- .brix-interior .mp-footer__nav{order:1}
- .brix-interior .mp-footer__about{order:2}
- .brix-interior .mp-footer__contact{order:3;display:block}
- .brix-interior .mp-footer__contact a{margin-top:15px}
+ .brix-interior:not(.premium-site) .mp-footer__inner{display:flex;flex-direction:column;gap:45px;padding:110px 0 50px}
+ .brix-interior:not(.premium-site) .mp-footer__nav{order:1}
+ .brix-interior:not(.premium-site) .mp-footer__about{order:2}
+ .brix-interior:not(.premium-site) .mp-footer__contact{order:3;display:block}
+ .brix-interior:not(.premium-site) .mp-footer__contact a{margin-top:15px}
 }
 @media(prefers-reduced-motion:reduce){.brix-interior .project-entry-visual{transition:none}.brix-interior .project-entry-visual img{transition:none;clip-path:none}}
 /* Same two-line, centered hero composition used on the approved home page. */
@@ -208,10 +208,10 @@ html:has(.brix-interior){color-scheme:light;background:#f8fafc}
 .brix-projects .project-directory .section-heading{margin-bottom:100px}
 .brix-projects .project-directory-grid{row-gap:180px}
 .brix-projects .closing{background:#18181b}
-.brix-projects .mp-footer{background:#f8fafc;color:#1c1918}
-.brix-projects .mp-footer .mp-header__brand,.brix-projects .mp-footer a,.brix-projects .mp-footer__about p,.brix-projects .mp-footer__contact p,.brix-projects .mp-footer__contact a{color:#1c1918}
-.brix-projects .mp-footer .mp-header__brand strong{color:inherit}
-.brix-projects .mp-footer__contact{border-color:#c5cbce}
+.brix-projects:not(.premium-site) .mp-footer{background:#f8fafc;color:#1c1918}
+.brix-projects:not(.premium-site) .mp-footer .mp-header__brand,.brix-projects:not(.premium-site) .mp-footer a,.brix-projects:not(.premium-site) .mp-footer__about p,.brix-projects:not(.premium-site) .mp-footer__contact p,.brix-projects:not(.premium-site) .mp-footer__contact a{color:#1c1918}
+.brix-projects:not(.premium-site) .mp-footer .mp-header__brand strong{color:inherit}
+.brix-projects:not(.premium-site) .mp-footer__contact{border-color:#c5cbce}
 @media(max-width:700px){.brix-projects main{border-radius:0 0 35px 35px}.brix-projects .project-directory .section-heading{margin-bottom:60px}}
 @media(prefers-reduced-motion:reduce){.brix-projects main{--projects-bg:#18181b;--projects-ink:#f8fafc;--projects-muted:#c5cbce}.brix-projects .page-lead{background:#f8fafc;color:#1c1918}}
 /* The reference /projecten uses a compact, single-word centered entry before its first image. */

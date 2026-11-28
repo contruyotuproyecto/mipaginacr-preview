@@ -6,14 +6,14 @@
   const close = (restoreFocus = false) => {
     const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Abrir menú');
+    toggle.setAttribute('aria-label', toggle.dataset.menuOpen || 'Abrir menú');
     nav.classList.remove('is-open');
     if (wasOpen && restoreFocus && nav.contains(document.activeElement)) toggle.focus();
   };
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    toggle.setAttribute('aria-label', open ? (toggle.dataset.menuClose || 'Cerrar menú') : (toggle.dataset.menuOpen || 'Abrir menú'));
     nav.classList.toggle('is-open', open);
     if (open) nav.querySelector('a')?.focus();
   });
