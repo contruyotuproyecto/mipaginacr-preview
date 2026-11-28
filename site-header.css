@@ -7,7 +7,9 @@ body.blog-page{overflow-x:clip}
 .mp-header__brand strong{color:#65cefa}
 .mp-header__brand>span:last-child{transition:color .22s ease}
 .mp-header__brand:is(:hover,:focus-visible){color:#fff}
-.mp-header__brand:is(:hover,:focus-visible) .mp-header__logo{transform:translateY(-2px) scale(1.08);box-shadow:0 0 0 1px rgba(101,206,250,.55),0 6px 26px rgba(2,136,255,.44)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .mp-header__brand:hover .mp-header__logo { transform: scale(1.12); }
+}
 .mp-header__controls{display:flex;align-items:center;gap:28px;margin-left:auto}.mp-header__nav{display:flex;align-items:center;gap:21px}
 .mp-header__nav a{color:#abc1d3;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
 .mp-header__nav a:hover,.mp-header__nav a[aria-current=page]{color:#fff}
