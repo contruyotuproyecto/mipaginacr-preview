@@ -336,3 +336,107 @@ html:has(.premium-site) { color-scheme: light; background: #f7f9fc; scroll-paddi
   .premium-site .mp-header--grid .mp-header__nav,
   .premium-site .mp-header--grid .mp-header__nav > a { transform: none; }
 }
+
+/* Local mobile hero art direction. */
+.mobile-hero-variant { display: none; }
+@media (max-width: 600px) {
+  .premium-home .premium-hero { padding: 0; background: #081423; color: #fff; }
+  .premium-home .premium-hero-grid { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
+  .premium-home .premium-hero-copy { padding: 0; }
+  .premium-home .premium-hero-copy > :not(#home-title),
+  .premium-home .premium-hero-grid > :not(.premium-hero-copy) { display: none; }
+  .premium-home .premium-hero-copy > #home-title {
+    margin: 0; padding: 30px 22px 0; color: #fff;
+    font-size: clamp(2.5rem, 11.2vw, 3rem); font-weight: 750;
+    line-height: 1.04; letter-spacing: -.05em; white-space: pre-line;
+  }
+  .premium-home .premium-hero-copy > #home-title .premium-hero-accent { color: inherit; }
+  .premium-home .mobile-hero-variant { display: block; padding: 0 0 24px; }
+  .premium-home .mobile-hero-copy { padding: 0 22px; }
+  .premium-home .mobile-hero-copy p {
+    margin: 16px 0 0; max-width: 34ch; color: #c2d0e1; font-size: 1rem; line-height: 1.5;
+  }
+  .grid-site.premium-site .premium-home .mobile-hero-copy .mobile-hero-action,
+  .grid-site.premium-site .premium-home .mobile-hero-copy .mobile-hero-action:hover,
+  .grid-site.premium-site .premium-home .mobile-hero-copy .mobile-hero-action:active {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; margin-top: 20px; padding: 11px 20px; border: 0;
+    border-radius: 999px; color: #0b1729; background: #fff; box-shadow: 0 2px 8px #0002;
+    font-size: .92rem; font-weight: 750; text-decoration: none; transform: none;
+  }
+  .premium-home .mobile-hero-scene {
+    position: relative; width: 94%; aspect-ratio: 1.15; margin: 28px auto 0;
+    isolation: isolate; perspective: 1000px; pointer-events: none;
+  }
+  .premium-home .mobile-hero-scene::before {
+    content: ""; position: absolute; inset: -15% -3% -8%; z-index: -1;
+    background: radial-gradient(ellipse at 50% 55%, #1466b544, transparent 66%);
+  }
+  .premium-home .mobile-hero-scene::after {
+    content: ""; position: absolute; left: 5%; right: 2%; bottom: 8%; height: 13%; z-index: -1;
+    border-radius: 50%; background: #020710; filter: blur(12px);
+    box-shadow: 0 10px 24px #2166a82b;
+  }
+  .premium-home .mobile-hero-laptop {
+    position: absolute; left: 3%; top: 8%; width: 85%; padding: 7px 5px 9px;
+    border: 1px solid #8faac1; border-radius: 12px 12px 5px 5px;
+    background: linear-gradient(110deg, #344454, #0b101a 14%, #060b14 85%, #53677d);
+    box-shadow: inset 0 0 0 2px #111a29, 0 1px 0 #bfd8ed55, 0 15px 24px #0008;
+    transform: rotateY(-7deg) rotateX(3deg); transform-origin: center bottom;
+  }
+  .premium-home .mobile-hero-laptop::before {
+    content: ""; position: absolute; top: 2px; left: 50%; width: 2px; height: 2px;
+    border-radius: 50%; background: #42607d;
+  }
+  .premium-home .mobile-hero-laptop::after {
+    content: ""; position: absolute; left: -7%; right: -7%; top: calc(100% - 1px); height: 18px;
+    background: linear-gradient(175deg, #8191a4 0%, #4b5b6d 20%, #1f2b3c 63%, #697b8f 70%, #192431 88%);
+    clip-path: polygon(6% 0, 94% 0, 100% 75%, 99% 90%, 2% 100%, 0 82%);
+    border-radius: 0 0 9px 9px; box-shadow: 0 12px 18px #0009;
+  }
+  .premium-home .mobile-hero-keyboard {
+    position: absolute; z-index: 1; left: 5%; right: 5%; top: 100%; height: 7px;
+    background: repeating-linear-gradient(90deg, transparent 0 4px, #8795a322 4px 5px), linear-gradient(#101925, #334256);
+    transform: perspective(120px) rotateX(35deg); transform-origin: top;
+    border-radius: 1px 1px 4px 4px;
+  }
+  .premium-home .mobile-hero-laptop img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; }
+  .premium-home .mobile-hero-phone {
+    position: absolute; right: 0; bottom: 9%; width: 30%; padding: 3px;
+    border: 1px solid #a5afc1; border-radius: 19px;
+    background: linear-gradient(115deg, #a2b0c1, #111827 10%, #050912 83%, #6c7c93);
+    box-shadow: inset 0 0 0 2px #101827, 3px 1px 0 #455268, 7px 14px 16px #0008, -5px 0 12px #2878c322;
+  }
+  .premium-home .mobile-hero-phone::after {
+    content: ""; position: absolute; top: 6px; left: 36%; width: 28%; height: 5px;
+    background: #070b12; border-radius: 10px;
+  }
+  .premium-home .mobile-hero-phone img {
+    display: block; width: 100%; height: auto; aspect-ratio: 375 / 812; border-radius: 14px;
+  }
+  .premium-home .mobile-hero-footer {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 4px 12px; padding: 0 22px; color: #bfccdd; font-size: .73rem;
+  }
+  .premium-home .mobile-hero-footer a {
+    display: inline-flex; align-items: center; min-height: 44px; color: #fff;
+    font-size: .84rem; font-weight: 700; text-decoration: none;
+  }
+  .premium-home .mobile-hero-variant a:focus-visible { outline: 3px solid #95c7ff; outline-offset: 4px; }
+  .premium-home .premium-benefits.wrap {
+    width: 100%; margin: 0; padding: 28px 22px 32px; border-radius: 0;
+    background: #f5f5f7; color: #081423;
+  }
+  .premium-home .premium-benefits h2 {
+    margin: 0 0 22px; color: #081423; font-size: 1.6rem; line-height: 1.15; max-width: 20ch;
+  }
+  .premium-home .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .premium-home .benefit-grid article { padding: 18px 14px; background: #fff; border: 1px solid #e8eaee; border-radius: 14px; }
+  .premium-home .benefit-grid .home-icon { color: var(--blue); }
+  .premium-home .benefit-grid h3 { margin-top: 14px; color: #081423; font-size: .95rem; }
+  .premium-home .benefit-grid p { color: #516174; font-size: .84rem; line-height: 1.5; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .premium-home .mobile-hero-phone { animation: mobile-hero-phone-enter 350ms ease-out both; }
+  @keyframes mobile-hero-phone-enter { from { transform: translateY(8px); } to { transform: translateY(0); } }
+}
