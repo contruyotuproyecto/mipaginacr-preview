@@ -1,0 +1,30 @@
+/* Approved desktop Aurora and mineral benefits transition. */
+@media (min-width: 601px) {
+  html[data-hero-effect="aurora"] .premium-home .premium-hero { position: relative; isolation: isolate; overflow: clip; background: #081b36; color: #fff; }
+  html[data-hero-effect="aurora"] .premium-hero-grid { position: relative; z-index: 1; }
+  html[data-hero-effect="aurora"] .hero-atmosphere { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: linear-gradient(155deg, #0b2246, #081423 85%); }
+  html[data-hero-effect="aurora"] .hero-atmosphere i { position: absolute; display: block; width: 130%; height: 65%; left: -15%; top: 12%; background: radial-gradient(ellipse, #1675eec2, #1675ce66 32%, transparent 66%); }
+  html[data-hero-effect="aurora"] .hero-atmosphere i:nth-child(2) { top: -22%; left: 10%; background: radial-gradient(ellipse, #429cce88, #287bc833 35%, transparent 65%); }
+  html[data-hero-effect="aurora"] .hero-atmosphere i:nth-child(3) { top: 43%; left: -65%; background: radial-gradient(ellipse, #245fffb3, #1757d633 36%, transparent 65%); }
+  html[data-hero-effect="aurora"] .premium-hero :is(h1,.premium-hero-accent,.premium-text-link,.hero-secondary strong) { color: #fff; }
+  html[data-hero-effect="aurora"] .premium-home .premium-hero .premium-eyebrow { color: #9acbff; }
+  html[data-hero-effect="aurora"] .premium-hero :is(.premium-intro,.premium-location,.hero-showcase-heading,.hero-showcase-heading > span,.hero-secondary > span) { color: #c2d0e1; }
+  html[data-hero-effect="aurora"] .premium-hero .premium-button { background: #fff; border-color: #fff; color: #081423; }
+  html[data-hero-effect="aurora"] .premium-hero .premium-button:hover { background: #e3efff; }
+  html[data-hero-effect="aurora"] .premium-hero .hero-showcase { background: transparent; }
+  html[data-hero-effect="aurora"] .premium-hero a:focus-visible { outline-color: #9acbff; }
+  html[data-hero-effect="aurora"] .premium-home .premium-benefits.wrap {
+    width: 100%; max-width: none; margin: 0; border-radius: 0;
+    padding: 44px max(40px, calc((100% - 1280px) / 2)) 48px;
+    background: #f5f5f7; color: #081423;
+  }
+  html[data-hero-effect="aurora"] .premium-home .premium-benefits :is(h2,h3) { color: #081423; }
+  html[data-hero-effect="aurora"] .premium-home .premium-benefits p { color: #475467; }
+  html[data-hero-effect="aurora"] .premium-home .premium-benefits .home-icon { color: #175cd3; }
+}
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  html[data-hero-effect="aurora"] .hero-atmosphere i { animation: desktop-aurora 6s ease-in-out infinite alternate; }
+  html[data-hero-effect="aurora"] .hero-atmosphere i:nth-child(2) { animation-delay: -4s; }
+  html[data-hero-effect="aurora"] .hero-atmosphere i:nth-child(3) { animation-delay: -7s; }
+  @keyframes desktop-aurora { from { transform: translate(-14%, -9%); opacity: .55; } to { transform: translate(14%, 9%); opacity: 1; } }
+}
