@@ -1,0 +1,27 @@
+/* Approved mobile Aurora. Compositor motion; static under reduced motion. */
+.hero-atmosphere { display: none; }
+@media (max-width: 600px) {
+  [data-hero-effect] .premium-home .premium-hero { position: relative; isolation: isolate; overflow: clip; background: #081b36; }
+  [data-hero-effect] .premium-hero-grid, [data-hero-effect] .mobile-hero-variant { position: relative; z-index: 1; }
+  [data-hero-effect] .hero-atmosphere { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .hero-atmosphere i { position: absolute; display: block; }
+  [data-hero-effect] .hero-word { display: inline-block; white-space: nowrap; }
+  [data-hero-effect] .hero-word > span { display: inline-block; }
+  [data-hero-effect] .mobile-hero-scene::before { opacity: .55; }
+  /* Aurora: broad, soft pools of cobalt and glacial blue. */
+  [data-hero-effect="aurora"] .hero-atmosphere { background: linear-gradient(155deg, #0b2246, #081423 85%); }
+  [data-hero-effect="aurora"] .hero-atmosphere i { width: 130%; height: 65%; left: -15%; top: 12%; background: radial-gradient(ellipse, #1675eec2, #1675ce66 32%, transparent 66%); }
+  [data-hero-effect="aurora"] .hero-atmosphere i:nth-child(2) { top: -22%; left: 10%; background: radial-gradient(ellipse, #429cce88, #287bc833 35%, transparent 65%); }
+  [data-hero-effect="aurora"] .hero-atmosphere i:nth-child(3) { top: 43%; left: -65%; background: radial-gradient(ellipse, #245fffb3, #1757d633 36%, transparent 65%); }
+
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  [data-hero-effect] .hero-word > span { animation: proposal-letter 550ms cubic-bezier(.2,.7,.2,1) var(--delay) both; }
+  [data-hero-effect] .mobile-hero-copy p { animation: proposal-copy 650ms 160ms both; }
+  [data-hero-effect] .hero-atmosphere i { animation: proposal-aurora 6s ease-in-out infinite alternate; }
+  [data-hero-effect] .hero-atmosphere i:nth-child(2) { animation-delay: -4s; }
+  [data-hero-effect] .hero-atmosphere i:nth-child(3) { animation-delay: -7s; }
+  @keyframes proposal-letter { from { opacity: .18; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @keyframes proposal-copy { from { opacity: .45; } to { opacity: 1; } }
+  @keyframes proposal-aurora { from { transform: translate(-14%, -9%); opacity: .55; } to { transform: translate(14%, 9%); opacity: 1; } }
+}
