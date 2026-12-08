@@ -85,6 +85,74 @@
 }
 .grid-site.brix-interior .service-detail-list article { padding-block: clamp(32px, 6vw, 80px); }
 .grid-site.brix-interior .service-detail-list h2 { max-width: 22ch; }
+
+/* Services in Spanish and English share the same rhythm and actions. */
+.grid-site.brix-interior .services-page .page-lead {
+  margin-bottom: clamp(24px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 16px;
+}
+.grid-site.brix-interior .services-page .page-lead .eyebrow {
+  margin: 0 0 8px;
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.grid-site.brix-interior .services-page .page-lead h1 {
+  max-width: 25ch;
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+.grid-site.brix-interior .services-page .page-lead .actions { margin-top: 12px; }
+.grid-site.brix-interior .services-page .service-detail-list {
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+.grid-site.brix-interior .services-page .service-detail-list article {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(28px, 4.5vw, 64px);
+}
+.grid-site.brix-interior .services-page .service-detail-list h2 { margin: 4px 0 12px; }
+.grid-site.brix-interior .services-page .detail-no {
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.grid-site.brix-interior .services-page .service-detail-list :is(p, li) {
+  max-width: 60ch;
+  font-size: clamp(1rem, .95rem + .3vw, 1.125rem);
+  line-height: 1.6;
+}
+.grid-site.brix-interior .services-page .service-detail-list p { margin: 0 0 12px; }
+.grid-site.brix-interior .services-page .service-detail-list ul { margin-block: 12px 16px; }
+.grid-site.brix-interior .services-page .service-detail-list img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+}
+.grid-site.brix-interior .services-page .service-detail-list p a { color: var(--blue); }
+.grid-site.brix-interior .services-page .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.grid-site.brix-interior .services-page .service-detail-list .actions { gap: 12px 20px; }
+.grid-site.brix-interior .services-page .service-detail-list .button-outline { border-color: var(--line); }
+.grid-site.brix-interior .services-page .service-detail-list .button-outline span { margin-inline-start: 8px; }
+@media (max-width: 760px) {
+  .grid-site.brix-interior .services-page .service-detail-list article {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+}
+
 .grid-site.brix-interior :is(.closing, .blog-index-cta, .blog-contact-panel) {
   background: var(--mineral);
   color: var(--ink);
