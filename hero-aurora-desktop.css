@@ -10,7 +10,7 @@
   html[data-hero-effect="aurora"] .premium-home .premium-hero .premium-eyebrow { color: #9acbff; }
   html[data-hero-effect="aurora"] .premium-hero :is(.premium-intro,.premium-location,.hero-showcase-heading,.hero-showcase-heading > span,.hero-secondary > span) { color: #c2d0e1; }
   html[data-hero-effect="aurora"] .premium-hero .premium-button { background: #fff; border-color: #fff; color: #081423; }
-  html[data-hero-effect="aurora"] .premium-hero .premium-button:hover { background: #e3efff; }
+  html[data-hero-effect="aurora"] .premium-hero .premium-button:hover { background: #e3efff; color: #081423; }
   html[data-hero-effect="aurora"] .premium-hero .hero-showcase { background: transparent; }
   html[data-hero-effect="aurora"] .premium-hero a:focus-visible { outline-color: #9acbff; }
   html[data-hero-effect="aurora"] .premium-home .premium-benefits.wrap {
