@@ -384,8 +384,8 @@ html:has(.premium-site) { color-scheme: light; background: #f7f9fc; scroll-paddi
     font-size: .92rem; font-weight: 750; text-decoration: none; transform: none;
   }
   .premium-home .mobile-hero-scene {
-    position: relative; width: 94%; aspect-ratio: 1.15; margin: 28px auto 0;
-    isolation: isolate; perspective: 1000px; pointer-events: none;
+    display: block; position: relative; width: 94%; aspect-ratio: 1.15; margin: 28px auto 0;
+    isolation: isolate; perspective: 1000px;
   }
   .premium-home .mobile-hero-scene::before {
     content: ""; position: absolute; inset: -15% -3% -8%; z-index: -1;
