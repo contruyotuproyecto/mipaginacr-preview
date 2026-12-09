@@ -262,3 +262,97 @@
   .grid-site.brix-interior .blog-featured-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .grid-site.brix-interior .blog-featured-grid .blog-card:first-child { grid-row: auto; }
 }
+
+/* Shared polish for the remaining commercial and editorial pages. */
+.grid-site.brix-interior.interior-polish :is(.page-lead, .blog-index-intro) {
+  margin-bottom: clamp(24px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 16px;
+}
+.grid-site.brix-interior.interior-polish :is(.page-lead, .section-heading) .eyebrow {
+  margin-block: 0 8px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.grid-site.brix-interior.interior-polish :is(.page-lead, .blog-index-intro) h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 1.25rem + 3.3vw, 3.75rem);
+}
+.grid-site.brix-interior.interior-polish .page-lead .actions { margin-top: 16px; gap: 12px 20px; }
+.grid-site.brix-interior.interior-polish .page-lead .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.grid-site.brix-interior.interior-polish .section-space { padding-block: clamp(36px, 6vw, 80px); }
+.grid-site.brix-interior.interior-polish .closing {
+  margin-bottom: clamp(32px, 5vw, 64px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 16px;
+}
+.grid-site.brix-interior.interior-polish .closing > p { max-width: 64ch; }
+.grid-site.brix-interior.interior-polish .closing > :is(.button, .actions) { margin-top: 16px; }
+.grid-site.brix-interior.interior-polish .contact-explain { gap: 24px clamp(24px, 6vw, 80px); }
+.grid-site.brix-interior.interior-polish .contact-explain h2 { font-size: clamp(1.5rem, 3vw, 2.375rem); margin-bottom: 16px; }
+.grid-site.brix-interior.interior-polish .contact-explain :is(li, p) { font-size: 1rem; }
+.grid-site.brix-interior.interior-polish .contact-explain ul { padding-inline-start: 20px; }
+.grid-site.brix-interior.interior-polish .web-process-visual { margin-block: 24px; border-radius: 16px; }
+.grid-site.brix-interior.interior-polish .web-process li { padding-top: 12px; }
+.grid-site.brix-interior.interior-polish .project-guide-content section + section { margin-top: 32px; padding-top: 24px; }
+.grid-site.brix-interior.interior-polish .project-guide-content :is(p, li, dd) { overflow-wrap: anywhere; }
+
+.grid-site.brix-interior.interior-polish .project-directory { padding-bottom: clamp(32px, 5vw, 64px); }
+.grid-site.brix-interior.interior-polish .project-directory .section-heading { margin-bottom: 24px; }
+.grid-site.brix-interior.interior-polish .project-directory-grid { gap: 32px clamp(20px, 4vw, 48px); }
+.grid-site.brix-interior.interior-polish .project-entry-visual { border-radius: 16px; }
+.grid-site.brix-interior.interior-polish .project-entry-copy h3 { margin-bottom: 8px; }
+.grid-site.brix-interior.interior-polish .project-entry-copy .eyebrow {
+  margin-bottom: 4px;
+  opacity: 1;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.grid-site.brix-interior.interior-polish .project-entry-copy .text-link { margin-top: 8px; }
+.grid-site.brix-interior.interior-polish .project-entry:is(:hover, :focus-within) .project-entry-visual { box-shadow: none; }
+.grid-site.brix-interior.interior-polish .project-entry:is(:hover, :focus-within) .text-link { text-decoration: underline; text-underline-offset: .2em; }
+
+.grid-site.brix-interior.interior-polish .photo-services article { gap: clamp(24px, 5vw, 64px); padding-block: clamp(28px, 5vw, 64px); }
+.grid-site.brix-interior.interior-polish .photo-services h2 { margin-block: 4px 12px; }
+.grid-site.brix-interior.interior-polish .photo-services img { border-radius: 16px; }
+.grid-site.brix-interior.interior-polish .photo-services .detail-no { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.grid-site.brix-interior.interior-polish .gallery-filters { gap: 8px; margin-bottom: 24px; }
+.grid-site.brix-interior.interior-polish .gallery-filters button { padding-inline: 14px; border-radius: 8px; }
+.grid-site.brix-interior.interior-polish .gallery-filters button:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--mineral);
+  border-color: var(--line);
+}
+.grid-site.brix-interior.interior-polish .gallery-item { border-radius: 12px; }
+
+.grid-site.brix-interior.interior-polish .blog-controls { margin-bottom: 24px; border-color: var(--line); }
+.grid-site.brix-interior.interior-polish .blog-topic-buttons button { min-height: 44px; }
+.grid-site.brix-interior.interior-polish .blog-main:not(.blog-post) .blog-card { border-radius: 12px; }
+.grid-site.brix-interior.interior-polish .blog-card:focus-within :is(h2, h3) { text-decoration: underline; text-underline-offset: .15em; }
+.grid-site.brix-interior.interior-polish .blog-main.blog-post { max-width: 46rem; }
+.grid-site.brix-interior.interior-polish .blog-main.blog-post .blog-post-heading { margin-block: 24px 20px; }
+.grid-site.brix-interior.interior-polish .blog-main.blog-post .blog-post-heading h1 { text-wrap: balance; }
+.grid-site.brix-interior.interior-polish .blog-post .blog-post-lead { margin-top: 16px; line-height: 1.65; }
+.grid-site.brix-interior.interior-polish .blog-post .blog-post-image { margin-bottom: clamp(24px, 4vw, 40px); }
+.grid-site.brix-interior.interior-polish .blog-post .blog-article-body { line-height: 1.7; overflow-wrap: anywhere; }
+.grid-site.brix-interior.interior-polish .blog-post .blog-article-body h2 { margin-block: clamp(28px, 4vw, 44px) 12px; }
+.grid-site.brix-interior.interior-polish .blog-post .blog-article-body p { margin-bottom: 20px; }
+.grid-site.brix-interior.interior-polish .blog-post .blog-toc { padding: 16px; border-color: var(--line); background: var(--mineral); }
+.grid-site.brix-interior.interior-polish .blog-post .blog-toc-title { color: var(--ink); }
+.grid-site.brix-interior.interior-polish .blog-post .blog-article-body a:hover { color: var(--blue-hover); }
+
+@media (max-width: 760px) {
+  .grid-site.brix-interior.interior-polish .project-directory-grid { gap: 32px; }
+  .grid-site.brix-interior.interior-polish .contact-explain > div + div { margin-top: 24px; }
+  .grid-site.brix-interior.interior-polish .photo-services img { height: auto; aspect-ratio: 3 / 2; }
+}
