@@ -325,3 +325,17 @@
   .quote-assistant-options .quote-assistant-choice { animation: q-fade 130ms ease both; }
   .quote-assistant-progress-track span { transition: none; }
 }
+
+.quote-shortcuts { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.quote-shortcuts a, .quote-shortcuts button {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--q-blue);
+  font-size: .84rem; font-weight: 650; line-height: 1.25; text-align: start;
+  background: transparent; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px;
+}
+.quote-shortcuts button { text-align: end; }
+.quote-shortcuts :is(button,a):hover { color: #102744; }
+.quote-shortcuts[hidden], .quote-shortcuts [hidden] { display: none; }
+@media (max-height: 480px) {
+  .quote-assistant-content { overflow-y: auto; }
+  .quote-assistant-form { height: auto; grid-template-rows: auto auto; }
+}

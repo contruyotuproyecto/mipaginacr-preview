@@ -461,3 +461,30 @@ html:has(.premium-site) { color-scheme: light; background: #f7f9fc; scroll-paddi
   .premium-home .mobile-hero-phone { animation: mobile-hero-phone-enter 350ms ease-out both; }
   @keyframes mobile-hero-phone-enter { from { transform: translateY(8px); } to { transform: translateY(0); } }
 }
+
+.premium-home .mobile-hero-scene::before,
+.premium-home .mobile-hero-scene::after { pointer-events: none; }
+.premium-home .mobile-hero-copy { position: relative; z-index: 1; }
+.grid-site .mobile-hero-copy .mobile-quote {
+  display: flex; width: fit-content; min-height: 44px; align-items: center;
+  color: white; font-size: .92rem; font-weight: 650; text-decoration: underline; text-underline-offset: 4px;
+}
+.premium-home .mobile-hero-copy + .mobile-hero-scene { margin-top: 6px; }
+.premium-home [data-similar] { margin-right: 24px; }
+.grid-site.premium-site main :is(.premium-text-link, .mobile-quote, .button-outline)[data-quote-assistant-open] {
+  background: transparent; box-shadow: none; backdrop-filter: none; transform: none;
+  border-radius: 999px; color: var(--blue);
+}
+.grid-site.premium-site main :is(.premium-text-link,.mobile-quote)[data-quote-assistant-open] {
+  border: 0; padding-inline: 0; text-decoration: underline; text-underline-offset: 4px;
+}
+.grid-site.premium-site main .premium-hero [data-quote-assistant-open]:is(.premium-text-link,.mobile-quote) {
+  color: white; margin-top: 6px;
+}
+.grid-site.premium-site main .premium-hero a:focus-visible { outline-color: white; }
+.grid-site.premium-site main .button-outline[data-quote-assistant-open]:hover { background: var(--mineral); }
+@media (min-width: 761px) {
+  .service-detail-list .button-primary { margin-inline-end: 12px; }
+}
+.service-detail-list .button-primary + .button-outline { margin-block-start: 10px; }
+.grid-site .web-demos-action { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }

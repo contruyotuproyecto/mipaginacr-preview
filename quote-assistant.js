@@ -3,7 +3,7 @@
   if (!assistant || assistant.dataset.initialized === 'true') return;
   const configNode = assistant.querySelector('[data-assistant-config]');
   if (!configNode) return;
-  const { steps, ui, maxDetails } = JSON.parse(configNode.textContent);
+  const { steps, ui, maxDetails, locale, direct, whatsappBase, serviceIds } = JSON.parse(configNode.textContent);
   const find = key => assistant.querySelector(`[data-assistant-${key}]`);
   const backdrop = document.querySelector('[data-assistant-backdrop]');
   const toggle = find('toggle'), panel = find('panel'), closeButton = find('close');
@@ -38,6 +38,47 @@
     const code = character.codePointAt(0);
     return code >= 0xd800 && code <= 0xdfff ? '\ufffd' : character;
   }).join('');
+
+  const shortcuts = find('shortcuts'), quick = find('direct'), restart = find('restart');
+  const entry = document.querySelector('[data-quote-page-open]');
+  const initialLabel = entry?.textContent;
+  const key = 'mpcr.quote.1';
+  const reference = () => window.mpcr?.reference() || 'WEB';
+  let placement = 'floating', attempt, handedOff = false;
+  const projectIndex = () => steps[0].options.indexOf(selectedOption(0));
+  function track(event, fields = {}) {
+    window.mpcr?.track(event, { placement, attempt,
+      service: serviceIds[projectIndex()], ...fields });
+  }
+  function sync() {
+    quick.href = direct[projectIndex() + 1].replace(/WEB$/, reference());
+    restart.hidden = !answers.some(Boolean);
+    shortcuts.hidden = isReviewing;
+    if (entry) entry.textContent = restart.hidden ? initialLabel : (locale === 'es' ? 'Continuar consulta' : 'Resume inquiry');
+    // Store only validated option indexes, never the optional note.
+    try {
+      if (restart.hidden) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, JSON.stringify({
+        choices: steps.map((step, i) => step.options.indexOf(selectedOption(i))),
+        currentStep, isReviewing, attempt
+      }));
+    } catch {}
+  }
+  function restore() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      if (!Array.isArray(saved?.choices) || saved.choices.length !== steps.length) return;
+      steps.forEach((step, i) => {
+        const n = saved.choices[i];
+        answers[i] = Number.isInteger(n) ? step.options[n]?.value || '' : '';
+      });
+      const missing = answers.indexOf('');
+      currentStep = Number.isInteger(saved.currentStep) && saved.currentStep >= 0 && saved.currentStep < steps.length
+        ? Math.min(saved.currentStep, missing < 0 ? steps.length - 1 : missing) : 0;
+      isReviewing = saved.isReviewing === true && missing < 0;
+      if (typeof saved.attempt === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(saved.attempt)) attempt = saved.attempt;
+    } catch {}
+  }
 
   function snapshotStyles(element, properties) {
     return Object.fromEntries(properties.map(property => [property, element.style.getPropertyValue(property)]));
@@ -102,6 +143,7 @@
   function selectAnswer(input, label, answer) {
     if (!steps[currentStep].options.some(option => option.value === answer)) return;
     answers[currentStep] = answer;
+    sync();
     options.querySelectorAll('.quote-assistant-choice').forEach(choice => choice.classList.remove('is-selected'));
     label.classList.add('is-selected');
     input.checked = true;
@@ -110,6 +152,7 @@
   }
   function renderQuestion(shouldFocus = false) {
     isReviewing = false;
+    sync();
     assistant.classList.remove('is-reviewing');
     assistant.dataset.step = String(currentStep);
     fieldset.hidden = false;
@@ -168,7 +211,7 @@
       whatsappLink.removeAttribute('href');
       return;
     }
-    whatsappLink.href = `https://wa.me/50660072890?text=${encodeURIComponent(buildMessage())}`;
+    whatsappLink.href = whatsappBase + '?text=' + encodeURIComponent(buildMessage() + '\nRef: ' + reference());
   }
   function renderReview(shouldFocus = false) {
     const invalidStep = answers.findIndex((_, index) => !selectedOption(index));
@@ -180,6 +223,7 @@
       return;
     }
     isReviewing = true;
+    sync();
     assistant.classList.add('is-reviewing');
     clearError();
     fieldset.hidden = true;
@@ -214,6 +258,7 @@
       error.hidden = false;
       return;
     }
+    track('quote_step_completed', { step: currentStep + 1 });
     if (currentStep < steps.length - 1) {
       // FLIP only the visual thumbnail; questions and controls are immediately usable.
       const visual = currentStep === 0 ? options.querySelector('.is-selected .quote-project-visual') : null;
@@ -230,8 +275,23 @@
       return;
     }
     renderReview(true);
+    track('quote_review');
   }
-  function openAssistant(opener = toggle) {
+  function openAssistant(opener = toggle, origin = 'cta') {
+    placement = window.mpcr?.position(opener) || 'content';
+    handedOff = false;
+    attempt ||= crypto.randomUUID?.();
+    const resume = answers.some(Boolean);
+    const project = opener.dataset.quoteProject;
+    if (project && !resume && steps[0].options.some(option => option.value === project)) {
+      answers[0] = project;
+      currentStep = 0;
+      isReviewing = false;
+    }
+    if (isReviewing) renderReview();
+    else renderQuestion();
+    if (origin === 'cta') track('cta_click', { mode: 'quote' });
+    track('quote_open', { origin: resume ? 'resume' : origin });
     lastOpener = opener;
     window.clearTimeout(closeTimer);
     assistant.classList.remove('is-closing');
@@ -247,18 +307,19 @@
       else question.focus({ preventScroll: true });
     });
   }
-  function startQuote(project = '', opener = toggle) {
+  function reset() {
+    attempt = crypto.randomUUID?.();
     answers.fill('');
     details.value = '';
     whatsappLink.removeAttribute('href');
     characterCount.textContent = '0';
     currentStep = 0;
-    if (steps[0].options.some(option => option.value === project)) answers[0] = project;
-    renderQuestion();
-    openAssistant(opener);
+    renderQuestion(true);
+    track('quote_open', { origin: 'restart' });
   }
   function closeAssistant(restoreFocus = true) {
     if (panel.hidden || assistant.classList.contains('is-closing')) return;
+    if (!handedOff && !isReviewing) track('quote_close', { step: currentStep + 1 });
     assistant.classList.remove('is-open');
     assistant.classList.add('is-closing');
     panel.inert = true;
@@ -287,7 +348,7 @@
     const opener = event.target.closest('[data-quote-assistant-open]');
     if (!opener) return;
     event.preventDefault();
-    startQuote(opener.dataset.quoteProject || '', opener);
+    openAssistant(opener);
   });
   closeButton.addEventListener('click', () => closeAssistant());
   whatsappLink.addEventListener('click', event => {
@@ -301,6 +362,7 @@
       return;
     }
     updateWhatsAppLink();
+    handoff('quote');
     closeAssistant();
   });
   backButton.addEventListener('click', () => { if (currentStep > 0) { currentStep -= 1; renderQuestion(true); } });
@@ -321,7 +383,18 @@
     clearError();
     updateWhatsAppLink();
   });
-  resetButton.addEventListener('click', () => { answers.fill(''); details.value = ''; whatsappLink.removeAttribute('href'); currentStep = 0; renderQuestion(true); });
+  function handoff(mode) {
+    handedOff = true;
+    track('cta_click', { mode, surface: 'assistant' });
+    track('whatsapp_click', { mode, surface: 'assistant' });
+  }
+  quick.addEventListener('click', () => {
+    sync();
+    handoff('direct');
+    closeAssistant();
+  });
+  restart.addEventListener('click', reset);
+  resetButton.addEventListener('click', reset);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); closeAssistant(); }
   });
@@ -347,10 +420,13 @@
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) panel.getAnimations({subtree: true}).forEach(animation => animation.cancel());
   });
-  renderQuestion();
+  restore();
+  if (isReviewing) renderReview();
+  else renderQuestion();
   assistant.hidden = false;
-  const onContactPage = /^\/contacto\/?$/.test(window.location.pathname);
-  if (assistant.dataset.autoOpen === 'true' || (onContactPage && new URLSearchParams(window.location.search).get('cotizar') === '1')) {
-    openAssistant(document.querySelector('[data-quote-page-open]') || document.getElementById('cotizar') || toggle);
+  const params = new URLSearchParams(location.search);
+  const onContactPage = /^\/(contacto|en\/contact)\/?$/.test(location.pathname);
+  if ((entry && params.get('resume') === '1') || (onContactPage && params.get('cotizar') === '1')) {
+    openAssistant(entry || document.getElementById('cotizar') || toggle, 'auto');
   }
 })();
