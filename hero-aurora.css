@@ -7,12 +7,11 @@
   .hero-atmosphere i { position: absolute; display: block; }
   [data-hero-effect] .hero-word { display: inline-block; white-space: nowrap; }
   [data-hero-effect] .hero-word > span { display: inline-block; }
-  [data-hero-effect] .mobile-hero-scene::before { opacity: .55; }
   /* Aurora: broad, soft pools of cobalt and glacial blue. */
   [data-hero-effect="aurora"] .hero-atmosphere { background: linear-gradient(155deg, #0b2246, #081423 85%); }
-  [data-hero-effect="aurora"] .hero-atmosphere i { width: 130%; height: 65%; left: -15%; top: 12%; background: radial-gradient(ellipse, #1675eec2, #1675ce66 32%, transparent 66%); }
-  [data-hero-effect="aurora"] .hero-atmosphere i:nth-child(2) { top: -22%; left: 10%; background: radial-gradient(ellipse, #429cce88, #287bc833 35%, transparent 65%); }
-  [data-hero-effect="aurora"] .hero-atmosphere i:nth-child(3) { top: 43%; left: -65%; background: radial-gradient(ellipse, #245fffb3, #1757d633 36%, transparent 65%); }
+  [data-hero-effect="aurora"] .hero-atmosphere i { width: 130%; height: 65%; left: -15%; top: 12%; background: radial-gradient(ellipse, #266cbb85, #2467ae4d 32%, transparent 66%); }
+  [data-hero-effect="aurora"] .hero-atmosphere i:nth-child(2) { top: -22%; left: 10%; background: radial-gradient(ellipse, #488db66b, #287bc82b 35%, transparent 65%); }
+  [data-hero-effect="aurora"] .hero-atmosphere i:nth-child(3) { top: 43%; left: -65%; background: radial-gradient(ellipse, #365fc27a, #1757d629 36%, transparent 65%); }
 
 }
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
