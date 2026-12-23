@@ -18,7 +18,7 @@ if (more) more.addEventListener('click', () => { visibleCount += 12; renderGalle
 renderGallery();
 const lightbox = document.querySelector('.lightbox');
 if (lightbox) {
-  const viewer = lightbox.querySelector('img');
+  const viewer = new Image();
   const caption = lightbox.querySelector('.lightbox-caption');
   const count = lightbox.querySelector('.lightbox-count');
   const previous = lightbox.querySelector('.lightbox-prev');
@@ -50,6 +50,7 @@ if (lightbox) {
     event.preventDefault();
     matchingPhotos = [...photos].filter(item => category === 'Todas' || item.dataset.category === category);
     showPhoto(matchingPhotos.indexOf(photo));
+    stage.replaceChildren(viewer);
     lightbox.showModal();
   }));
   previous.addEventListener('click', () => showPhoto(currentIndex - 1));

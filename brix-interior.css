@@ -97,8 +97,8 @@ html:has(.brix-interior){color-scheme:light;background:#f8fafc}
 .brix-interior .blog-post-image img{height:auto;max-width:100%;border-radius:10px}
 .brix-interior .blog-article-body{max-width:800px;color:#292524}
 .brix-interior .blog-article-body :is(p,li){color:#292524}
-.brix-interior .blog-article-body h2{font-family:Arial,sans-serif;font-weight:800;text-transform:none;letter-spacing:-.035em;font-size:clamp(1.8rem,3vw,2.7rem)}
-.brix-interior .blog-article-body h3{font-family:Arial,sans-serif;font-weight:800;text-transform:none;letter-spacing:-.025em;font-size:clamp(1.4rem,2vw,2rem)}
+.brix-interior .blog-article-body h2{font-weight:800;text-transform:none;letter-spacing:-.035em;font-size:clamp(1.8rem,3vw,2.7rem)}
+.brix-interior .blog-article-body h3{font-weight:800;text-transform:none;letter-spacing:-.025em;font-size:clamp(1.4rem,2vw,2rem)}
 .brix-interior .blog-article-body a,.brix-interior .blog-post-nav a{color:#24568f}
 .brix-interior .blog-toc a{color:#24568f}
 .brix-interior .blog-toc a:is(:hover,:focus-visible){color:#1c1918;text-decoration:underline}
@@ -220,9 +220,9 @@ html:has(.brix-interior){color-scheme:light;background:#f8fafc}
 .brix-projects .page-lead .inner-hero-title{margin-top:120px}
 .brix-projects .page-lead:has(.inner-hero-title)>p:not(.eyebrow){margin-top:60px}
 .brix-projects .page-lead:has(.inner-hero-title) .actions{margin-top:22px}
-.brix-projects #destacados .section-heading{margin-bottom:30px}
-.brix-projects #destacados .section-heading h2{font-family:'Brix JetBrains Mono',monospace;font-size:20px;font-weight:400;letter-spacing:.02em}
-@media(max-width:700px){.brix-projects .page-lead:has(.inner-hero-title){padding:0 25px 60px}.brix-projects .page-lead:has(.inner-hero-title)>.eyebrow{top:52px}.brix-projects .page-lead .inner-hero-title{margin-top:100px}.brix-projects #destacados .section-heading h2{font-size:17px}}
+.brix-projects main:not(.web-sales) #destacados .section-heading{margin-bottom:30px}
+.brix-projects main:not(.web-sales) #destacados .section-heading h2{font-family:'Brix JetBrains Mono',monospace;font-size:20px;font-weight:400;letter-spacing:.02em}
+@media(max-width:700px){.brix-projects .page-lead:has(.inner-hero-title){padding:0 25px 60px}.brix-projects .page-lead:has(.inner-hero-title)>.eyebrow{top:52px}.brix-projects .page-lead .inner-hero-title{margin-top:100px}.brix-projects main:not(.web-sales) #destacados .section-heading h2{font-size:17px}}
 /* Keep the pause control available to keyboard and assistive-technology users. */
 .brix-interior .page-lead:has(.inner-hero-title),.brix-interior .blog-index-intro:has(.inner-hero-title){position:relative}
 .brix-interior .inner-hero-motion-toggle{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}

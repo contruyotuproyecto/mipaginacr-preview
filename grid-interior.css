@@ -32,17 +32,31 @@
   color: var(--blue);
   font-family: inherit;
 }
-.grid-site.brix-interior main .button-outline { border: 1px solid var(--blue); color: var(--blue); }
-.grid-site.brix-interior main .button-outline:hover { background: var(--mineral); }
+.grid-site.brix-interior main :is(.button-outline, .gallery-more) {
+  min-height: 48px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  color: var(--blue);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.grid-site.brix-interior main :is(.button-outline, .gallery-more):is(:hover, :focus-visible, :active) {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  color: #fff;
+}
 .grid-site.brix-interior .gallery-filters button { border-color: var(--line); color: var(--ink); }
 .grid-site.brix-interior .gallery-filters button:is([aria-pressed="true"], :hover) {
   background: var(--blue);
   border-color: var(--blue);
   color: #fff;
 }
-.grid-site.brix-interior :is(.page-lead, .blog-index-intro) {
+.grid-site.brix-interior :is(.page-lead, .blog-index-intro, :where(.web-sales) > .shell) {
   width: min(calc(100% - 80px), 1280px);
   max-width: none;
+}
+.grid-site.brix-interior :is(.page-lead, .blog-index-intro) {
   margin: 24px auto clamp(36px, 6vw, 72px);
   padding: clamp(24px, 4vw, 56px);
   border-radius: var(--radius);
@@ -142,8 +156,6 @@
   min-height: 44px;
 }
 .grid-site.brix-interior .services-page .service-detail-list .actions { gap: 12px 20px; }
-.grid-site.brix-interior .services-page .service-detail-list .button-outline { border-color: var(--line); }
-.grid-site.brix-interior .services-page .service-detail-list .button-outline span { margin-inline-start: 8px; }
 @media (max-width: 760px) {
   .grid-site.brix-interior .services-page .service-detail-list article {
     display: flex;
@@ -244,19 +256,24 @@
   margin-bottom: 16px;
   aspect-ratio: 16 / 10;
 }
-.grid-site.brix-interior .blog-featured-grid .blog-card:first-child > :not(img) {
+.grid-site.brix-interior .blog-featured-grid .blog-card:first-child > :not(img, .blog-card-action) {
   padding-inline: clamp(18px, 3vw, 30px);
 }
 .grid-site.brix-interior .blog-featured-grid .blog-card:first-child h2 { color: var(--ink); }
 .grid-site.brix-interior .blog-featured-grid .blog-card:first-child :is(p, .blog-card-date) { color: var(--muted); }
-.grid-site.brix-interior .blog-featured-grid .blog-card:first-child :is(.blog-card-category, .blog-card-action) { color: var(--blue); }
-.grid-site.brix-interior .blog-featured-grid .blog-card:first-child:hover h2 { text-decoration: underline; text-underline-offset: .15em; }
+.grid-site.brix-interior .blog-featured-grid .blog-card:first-child .blog-card-category { color: var(--blue); }
+.grid-site.brix-interior .blog-featured-grid .blog-card:first-child .blog-card-action {
+  margin-inline: clamp(18px, 3vw, 30px);
+  color: var(--blue-hover);
+}
+.grid-site.brix-interior .blog-featured-grid .blog-card:first-child:is(:hover, :focus-visible, :active) .blog-card-action { color: #fff; }
+.grid-site.brix-interior .blog-featured-grid .blog-card:first-child:hover h2 { color: var(--blue-hover); }
 .grid-site.brix-interior .blog-card:not(:first-child):hover :is(h2, h3),
 .grid-site.brix-interior .blog-archive .blog-card:hover h3 { color: var(--blue); }
 .grid-site.brix-interior .blog-topic-buttons button:hover,
 .grid-site.brix-interior .blog-topic-buttons button[aria-pressed="true"] { color: var(--blue); border-bottom-color: var(--blue); }
 @media (max-width: 760px) {
-  .grid-site.brix-interior :is(.page-lead, .blog-main) { width: calc(100% - 36px); }
+  .grid-site.brix-interior :is(.page-lead, .blog-main, :where(.web-sales) > .shell) { width: calc(100% - 36px); }
   .grid-site.brix-interior .blog-index-intro { width: 100%; }
   .grid-site.brix-interior .project-directory-grid { display: grid; grid-template-columns: 1fr; }
   .grid-site.brix-interior .blog-featured-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
@@ -282,10 +299,15 @@
   font-size: clamp(2rem, 1.25rem + 3.3vw, 3.75rem);
 }
 .grid-site.brix-interior.interior-polish .page-lead .actions { margin-top: 16px; gap: 12px 20px; }
-.grid-site.brix-interior.interior-polish .page-lead .text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.grid-site .service-list > a > div { grid-column: 3 / -1; }
+.grid-site .service-list > a:is(:hover, :focus-visible, :active) { background: var(--action-soft); }
+.grid-site .service-list > a:is(:hover, :focus-visible, :active) h3 { color: var(--blue-hover); }
+.web-sales .section-space p a.text-link:is(:hover, :focus-visible, :active) {
+  background: var(--action-soft);
+  color: var(--blue-hover);
+}
+@media (max-width: 700px) {
+  .grid-site .page-lead .actions .text-link { width: 100%; }
 }
 .grid-site.brix-interior.interior-polish .section-space { padding-block: clamp(36px, 6vw, 80px); }
 .grid-site.brix-interior.interior-polish .closing {
@@ -318,9 +340,11 @@
   letter-spacing: normal;
   text-transform: none;
 }
-.grid-site.brix-interior.interior-polish .project-entry-copy .text-link { margin-top: 8px; }
-.grid-site.brix-interior.interior-polish .project-entry:is(:hover, :focus-within) .project-entry-visual { box-shadow: none; }
-.grid-site.brix-interior.interior-polish .project-entry:is(:hover, :focus-within) .text-link { text-decoration: underline; text-underline-offset: .2em; }
+/* La descripción absorbe el espacio libre en cada fila, sin fijar su altura. */
+.grid-site .project-entry { grid-template-rows: auto 1fr; }
+.grid-site .project-entry-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.grid-site .project-entry-copy > p:last-of-type { margin-bottom: 16px; }
+.grid-site .project-entry-copy .text-link { margin-top: auto; }
 
 .grid-site.brix-interior.interior-polish .photo-services article { gap: clamp(24px, 5vw, 64px); padding-block: clamp(28px, 5vw, 64px); }
 .grid-site.brix-interior.interior-polish .photo-services h2 { margin-block: 4px 12px; }
@@ -338,7 +362,7 @@
 .grid-site.brix-interior.interior-polish .blog-controls { margin-bottom: 24px; border-color: var(--line); }
 .grid-site.brix-interior.interior-polish .blog-topic-buttons button { min-height: 44px; }
 .grid-site.brix-interior.interior-polish .blog-main:not(.blog-post) .blog-card { border-radius: 12px; }
-.grid-site.brix-interior.interior-polish .blog-card:focus-within :is(h2, h3) { text-decoration: underline; text-underline-offset: .15em; }
+.grid-site.brix-interior.interior-polish .blog-card:focus-within :is(h2, h3) { color: var(--blue-hover); }
 .grid-site.brix-interior.interior-polish .blog-main.blog-post { max-width: 46rem; }
 .grid-site.brix-interior.interior-polish .blog-main.blog-post .blog-post-heading { margin-block: 24px 20px; }
 .grid-site.brix-interior.interior-polish .blog-main.blog-post .blog-post-heading h1 { text-wrap: balance; }
