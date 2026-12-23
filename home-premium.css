@@ -244,7 +244,7 @@ html:has(.premium-site) { color-scheme: light; background: #f7f9fc; scroll-paddi
   .premium-section-heading { grid-template-columns: 1fr; gap: 16px; }
   .premium-section-heading p { justify-self: start; }
   .premium-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
-  .premium-project-grid { grid-template-columns: 1fr; gap: 32px; }
+  .premium-project-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .premium-project-grid > li,
   .premium-project-grid > li:last-child:nth-child(odd) { grid-column: auto; }
   .premium-photo-grid { grid-template-columns: 1fr; }
