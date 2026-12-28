@@ -3,7 +3,7 @@
   if (!assistant || assistant.dataset.initialized === 'true') return;
   const configNode = assistant.querySelector('[data-assistant-config]');
   if (!configNode) return;
-  const { steps, ui, maxDetails, locale, direct, whatsappBase, serviceIds } = JSON.parse(configNode.textContent);
+  const { steps, ui, maxDetails, locale, direct, whatsappBase, serviceIds, pageCode = "WEB" } = JSON.parse(configNode.textContent);
   const find = key => assistant.querySelector(`[data-assistant-${key}]`);
   const backdrop = document.querySelector('[data-assistant-backdrop]');
   const toggle = find('toggle'), panel = find('panel'), closeButton = find('close');
@@ -43,15 +43,18 @@
   const entry = document.querySelector('[data-quote-page-open]');
   const initialLabel = entry?.textContent;
   const key = 'mpcr.quote.1';
-  const reference = () => window.mpcr?.reference() || 'WEB';
+  const reference = () => window.mpcr?.reference() || pageCode;
   let placement = 'floating', attempt, handedOff = false;
   const projectIndex = () => steps[0].options.indexOf(selectedOption(0));
   function track(event, fields = {}) {
     window.mpcr?.track(event, { placement, attempt,
       service: serviceIds[projectIndex()], ...fields });
   }
+  function updateQuickLink() {
+    quick.href = direct[projectIndex() + 1].slice(0, -pageCode.length) + 'RAPIDO-' + reference();
+  }
   function sync() {
-    quick.href = direct[projectIndex() + 1].replace(/WEB$/, reference());
+    updateQuickLink();
     restart.hidden = !answers.some(Boolean);
     shortcuts.hidden = isReviewing;
     if (entry) entry.textContent = restart.hidden ? initialLabel : (locale === 'es' ? 'Continuar consulta' : 'Resume inquiry');
@@ -211,8 +214,12 @@
       whatsappLink.removeAttribute('href');
       return;
     }
-    whatsappLink.href = whatsappBase + '?text=' + encodeURIComponent(buildMessage() + '\nRef: ' + reference());
+    whatsappLink.href = whatsappBase + '?text=' + encodeURIComponent(buildMessage() + '\nRef: COTIZADOR-' + reference());
   }
+  document.addEventListener('mpcr:reference', () => {
+    updateQuickLink();
+    if (isReviewing) updateWhatsAppLink();
+  });
   function renderReview(shouldFocus = false) {
     const invalidStep = answers.findIndex((_, index) => !selectedOption(index));
     if (invalidStep !== -1) {
