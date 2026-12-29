@@ -317,6 +317,9 @@
 }
 .grid-site.brix-interior.interior-polish .closing > p { max-width: 64ch; }
 .grid-site.brix-interior.interior-polish .closing > :is(.button, .actions) { margin-top: 16px; }
+@media (max-width: 359px) {
+  .grid-site .web-sales .closing .actions .button { padding-inline: 12px; }
+}
 .grid-site.brix-interior.interior-polish .contact-explain { gap: 24px clamp(24px, 6vw, 80px); }
 .grid-site.brix-interior.interior-polish .contact-explain h2 { font-size: clamp(1.5rem, 3vw, 2.375rem); margin-bottom: 16px; }
 .grid-site.brix-interior.interior-polish .contact-explain :is(li, p) { font-size: 1rem; }
@@ -345,6 +348,21 @@
 .grid-site .project-entry-copy { display: flex; flex-direction: column; align-items: flex-start; }
 .grid-site .project-entry-copy > p:last-of-type { margin-bottom: 16px; }
 .grid-site .project-entry-copy .text-link { margin-top: auto; }
+
+/* Los enlaces son hermanos. El área de apertura sigue cubriendo la ficha salvo el botón de cotización. */
+#destacados article.project-entry { position: relative; min-width: 0; }
+#destacados article.project-entry .project-entry-copy { container-type: inline-size; }
+#destacados .project-entry-copy .web-demos-action { width: 100%; padding: 0; margin-top: auto; }
+#destacados .web-demos-action .text-link { position: static; min-height: 48px; margin: 0; }
+#destacados .web-demos-action .text-link::after { content: ""; position: absolute; inset: 0; }
+#destacados .web-demos-action .button { position: relative; z-index: 1; width: auto; }
+#destacados .web-demos-action:has(.button:hover) .text-link {
+  background: var(--action-soft);
+  color: var(--blue-hover);
+}
+@container (max-width: 26rem) {
+  #destacados .web-demos-action :is(.button, .text-link) { width: 100%; }
+}
 
 .grid-site.brix-interior.interior-polish .photo-services article { gap: clamp(24px, 5vw, 64px); padding-block: clamp(28px, 5vw, 64px); }
 .grid-site.brix-interior.interior-polish .photo-services h2 { margin-block: 4px 12px; }
