@@ -106,7 +106,7 @@ html:has(.premium-site) { color-scheme: light; background: #f7f9fc; scroll-paddi
 }
 .hero-showcase-heading strong { display: block; font-size: 1rem; font-weight: 650; }
 .hero-showcase-heading div span { display: block; margin-top: 3px; font-size: .8rem; color: var(--muted); }
-.hero-project-link { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-weight: 550; color: var(--blue); }
+.hero-project-link { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding-inline: clamp(10px, 1.5vw, 18px); font-weight: 550; color: var(--blue); }
 .premium-hero a:is(:hover,:focus-visible) .hero-project-link { background: #ffffff24; border-radius: 999px; }
 .device-stage { position: relative; padding: 52px 9% 48px 6%; aspect-ratio: 1.42; display: flex; align-items: center; background: var(--mineral); isolation: isolate; }
 .device-stage--sand { background: #ece8e5; }
