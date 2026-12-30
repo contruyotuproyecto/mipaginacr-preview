@@ -299,7 +299,17 @@
   font-size: clamp(2rem, 1.25rem + 3.3vw, 3.75rem);
 }
 .grid-site.brix-interior.interior-polish .page-lead .actions { margin-top: 16px; gap: 12px 20px; }
+.grid-site .web-price { display: block; color: var(--blue); font-variant-numeric: tabular-nums; font-weight: 750; white-space: nowrap; }
 .grid-site .service-list > a > div { grid-column: 3 / -1; }
+.grid-site #tipos-de-sitio .web-price { grid-column: 3 / -1; }
+@media (min-width: 850px) {
+  .grid-site #tipos-de-sitio .service-list > a { grid-template-columns: 64px 92px minmax(0,1fr) auto; }
+  .grid-site #tipos-de-sitio .service-list > a > div { grid-column: 3; }
+  .grid-site #tipos-de-sitio .web-price { grid-column: 4; font-size: 1.25rem; }
+}
+.services-page .web-prices { max-width: 30rem; margin: 16px 0; }
+.services-page .web-prices > div { padding-block: 5px; }
+.services-page .web-prices dt { font-weight: 600; }
 .grid-site .service-list > a:is(:hover, :focus-visible, :active) { background: var(--action-soft); }
 .grid-site .service-list > a:is(:hover, :focus-visible, :active) h3 { color: var(--blue-hover); }
 .web-sales .section-space p a.text-link:is(:hover, :focus-visible, :active) {

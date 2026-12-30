@@ -151,6 +151,15 @@ html:has(.premium-site) { color-scheme: light; background: #f7f9fc; scroll-paddi
 .premium-service .home-icon { width: 24px; height: 24px; color: var(--blue); margin-bottom: 16px; }
 .premium-home .premium-service h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.02em; }
 .premium-home .premium-service p { font-size: .9375rem; margin-block: 8px 12px; }
+.web-prices { margin: 0; color: var(--ink); font-size: .9375rem; line-height: 1.4; }
+.web-prices > div { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+.web-prices dd { margin: 0; white-space: nowrap; color: var(--blue); font-weight: 750; font-variant-numeric: tabular-nums; }
+.premium-service .service-details { width: 100%; container-type: inline-size; }
+.premium-service .web-prices { margin: 0 0 16px; font-size: .875rem; }
+.premium-service .web-prices > div { padding-block: 4px; }
+@container (max-width: 17.5rem) {
+  .premium-service .web-prices > div { flex-direction: column; }
+}
 .service-more { display: flex; gap: 8px; align-items: baseline; margin-top: auto; color: var(--blue); font-size: .875rem; font-weight: 650; }
 .premium-home .premium-portfolio { background: #fff; }
 .premium-portfolio .premium-section-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }

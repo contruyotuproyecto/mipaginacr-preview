@@ -3,7 +3,7 @@
   if (!assistant || assistant.dataset.initialized === 'true') return;
   const configNode = assistant.querySelector('[data-assistant-config]');
   if (!configNode) return;
-  const { steps, ui, maxDetails, locale, direct, whatsappBase, serviceIds, pageCode = "WEB" } = JSON.parse(configNode.textContent);
+  const { steps, projectOrder, ui, maxDetails, locale, direct, whatsappBase, serviceIds, pageCode = "WEB" } = JSON.parse(configNode.textContent);
   const find = key => assistant.querySelector(`[data-assistant-${key}]`);
   const backdrop = document.querySelector('[data-assistant-backdrop]');
   const toggle = find('toggle'), panel = find('panel'), closeButton = find('close');
@@ -134,11 +134,20 @@
     progress.setAttribute('aria-valuetext', label);
     progressFill.style.transform = `scaleX(${value / steps.length})`;
   }
+  function showProject(target, project) {
+    target.textContent = project.label;
+    if (project.price) {
+      const price = document.createElement('span');
+      price.className = 'quote-price';
+      price.textContent = project.price;
+      target.append(price);
+    }
+  }
   function renderProjectSummary() {
     const project = selectedOption(0);
     projectSummary.hidden = currentStep === 0 || isReviewing || !project;
     if (projectSummary.hidden) return;
-    selectedTitle.textContent = project.label;
+    showProject(selectedTitle, project);
     const template = templates.find(template => template.dataset.projectValue === project.value);
     const visual = template?.content.querySelector('.quote-project-visual');
     selectedVisual.replaceChildren(...(visual ? [visual.cloneNode(true)] : []));
@@ -171,7 +180,9 @@
     nextButton.firstChild.textContent = (currentStep === steps.length - 1 ? ui.seeReview : ui.next);
     nextButton.disabled = !selectedOption(currentStep);
     options.classList.toggle('is-project-options', currentStep === 0);
-    options.replaceChildren(...step.options.map((option, index) => {
+    // Display web prices together without reordering the saved choices.
+    const choices = currentStep === 0 ? projectOrder.map(index => step.options[index]) : step.options;
+    options.replaceChildren(...choices.map((option, index) => {
       const template = currentStep === 0 ? templates.find(template => template.dataset.projectValue === option.value) : null;
       const label = template ? template.content.firstElementChild.cloneNode(true) : document.createElement('label');
       const input = template ? label.querySelector('input') : document.createElement('input');
@@ -244,7 +255,8 @@
       const term = document.createElement('dt'), definition = document.createElement('dd'), edit = document.createElement('button');
       row.className = 'quote-assistant-summary-row';
       term.textContent = step.summaryLabel;
-      definition.textContent = selectedOption(index).label;
+      if (index === 0) showProject(definition, selectedOption(index));
+      else definition.textContent = selectedOption(index).label;
       edit.className = 'quote-assistant-edit';
       edit.type = 'button';
       edit.dataset.editStep = String(index);
